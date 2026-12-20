@@ -1,5 +1,5 @@
 /* Offline cache. The cache name changes whenever the app changes, so updates arrive on the next open. */
-const CACHE = "fuel-and-lift-9b44ea8a28";
+const CACHE = "fuel-and-lift-058b413f2f";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
